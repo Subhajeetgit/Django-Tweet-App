@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Tweet List
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Welcome to tweet site</h1>
+
+  <div class="d-flex justify-content-between mb-3">
+    <a href="{% url 'tweet_create' %}" class="btn btn-primary">Create a Tweet</a>
+  </div>
+
+  <div class="row">
+    {% for tweet in tweets %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        {% if tweet.photo %}
+        <img src="{{ tweet.photo.url }}" class="card-img-top" alt="Tweet Image">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ tweet.user.username }}</h5>
+          <p class="card-text">{{ tweet.text }}</p>
+
+          {% if tweet.user == user %}
+          <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-sm btn-warning">Edit</a>
+          <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-sm btn-danger">Delete</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No tweets yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
